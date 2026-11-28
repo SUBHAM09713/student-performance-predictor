@@ -17,14 +17,17 @@ Comparing the two shows how much predictive power the non-grade factors really h
 
 ## Results
 
-_Run `python -m src.train` and `python -m src.train --use-grades`, then copy the numbers from `models/metrics_*.json` here._
+Maths dataset, held-out test set (20% of students):
 
 | Task | Metric | Early warning | With G1/G2 |
 |---|---|---|---|
-| Final grade (regression) | MAE ↓ | – | – |
-| Final grade (regression) | R² ↑ | – | – |
-| Pass/fail (classification) | Accuracy ↑ | – | – |
-| Pass/fail (classification) | F1 ↑ | – | – |
+| Final grade (regression) | MAE ↓ | 2.99 | 1.19 |
+| Final grade (regression) | R² ↑ | 0.31 | 0.80 |
+| Pass/fail (classification) | Accuracy ↑ | 0.66 | 0.87 |
+| Pass/fail (classification) | F1 ↑ | 0.76 | 0.90 |
+| | Best model | Random Forest (grade), Logistic Regression (pass/fail) | Random Forest (both) |
+
+**What this means:** with term grades, the model predicts the final grade to within about 1.2 marks out of 20. Without them, the error grows to about 3 marks and R² drops from 0.80 to 0.31. Background and habits carry a real signal, enough to flag at-risk students early, but most of the predictive power sits in the earlier grades.
 
 Every model is compared against a dummy baseline (predict the mean / majority class), using 5-fold cross-validation on the training set. The test set (20%) is used only once, at the end.
 
