@@ -1,5 +1,14 @@
 # 🎓 Student Performance Predictor
 
+[![tests](https://github.com/SUBHAM09713/student-performance-predictor/actions/workflows/tests.yml/badge.svg)](https://github.com/SUBHAM09713/student-performance-predictor/actions/workflows/tests.yml)
+
+> **Highlights**
+> - Predicts a student's final grade within **±1.2 marks (R² 0.80)** using term grades, and flags at-risk students **from day one** without them (pass/fail F1 0.76)
+> - Fair evaluation: baselines, 5-fold cross-validation, untouched test set, no data leakage (scikit-learn `Pipeline`)
+> - Interactive Streamlit app for teachers
+>
+> **Tech:** Python · pandas · scikit-learn · Streamlit · pytest
+
 Predicts a secondary-school student's **final grade** and **pass/fail risk** from study habits, family background and lifestyle. The idea is to flag struggling students **early in the year**, before exam grades exist, so teachers can step in.
 
 Built with Python, scikit-learn and Streamlit on the [UCI Student Performance dataset](https://archive.ics.uci.edu/dataset/320/student+performance) (Cortez & Silva, 2008).
