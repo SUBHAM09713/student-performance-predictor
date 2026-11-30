@@ -13,6 +13,10 @@ Predicts a secondary-school student's **final grade** and **pass/fail risk** fro
 
 Built with Python, scikit-learn and Streamlit on the [UCI Student Performance dataset](https://archive.ics.uci.edu/dataset/320/student+performance) (Cortez & Silva, 2008).
 
+![Demo: a student with 2 past failures and 18 absences is flagged as at risk](assets/demo.jpg)
+
+*Early-warning prediction for a student with 2 past failures and 18 absences: flagged as at risk before any exam.*
+
 ## What's interesting about this project
 
 The dataset includes first- and second-term grades (`G1`, `G2`). With them, predicting the final grade is easy, but by then it's too late to help the student. So I trained **two versions**:
