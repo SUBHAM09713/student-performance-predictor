@@ -1,6 +1,6 @@
 """Streamlit app: enter a student's details, get a predicted grade and pass/fail risk.
 
-Run:  streamlit run app.py   (train the models first with `python -m src.train`)
+Run:  streamlit run app.py   (trains the models on first start if they are missing)
 """
 
 from pathlib import Path
@@ -18,10 +18,20 @@ st.caption("Early-warning model trained on the UCI Student Performance dataset (
 
 reg_path = MODELS / "regression_math_no_grades.joblib"
 clf_path = MODELS / "classification_math_no_grades.joblib"
-if not (reg_path.exists() and clf_path.exists()):
-    st.error("Models not found. Run `python -m src.train` first.")
-    st.stop()
-reg, clf = joblib.load(reg_path), joblib.load(clf_path)
+
+
+@st.cache_resource(show_spinner="First start: downloading data and training the models (about 1 minute)…")
+def get_models():
+    # On a fresh deployment (e.g. Streamlit Cloud) there are no saved models yet,
+    # so train the early-warning models once and reuse them.
+    if not (reg_path.exists() and clf_path.exists()):
+        from src.train import run
+        for task in ("regression", "classification"):
+            run(task, "math", use_grades=False)
+    return joblib.load(reg_path), joblib.load(clf_path)
+
+
+reg, clf = get_models()
 
 yes_no = ["yes", "no"]
 c1, c2 = st.columns(2)
